@@ -6,12 +6,12 @@
 
 export const THEME_ACCENT_PRESETS = Object.freeze([
   { key: 'host', labelKey: 'settings.gen.accentHost', cssColor: '' },
-  { key: 'blue', labelKey: 'settings.gen.accentBlue', cssColor: 'hsl(217 84% 53%)' },
+  { key: 'blue', labelKey: 'settings.gen.accentBlue', cssColor: '#007aff' },
   { key: 'emerald', labelKey: 'settings.gen.accentEmerald', cssColor: 'hsl(152 66% 39%)' },
-  { key: 'amber', labelKey: 'settings.gen.accentAmber', cssColor: 'hsl(34 88% 46%)' },
-  { key: 'violet', labelKey: 'settings.gen.accentViolet', cssColor: 'hsl(262 76% 58%)' },
-  { key: 'cyan', labelKey: 'settings.gen.accentCyan', cssColor: 'hsl(191 82% 41%)' },
-  { key: 'rose', labelKey: 'settings.gen.accentRose', cssColor: 'hsl(346 78% 54%)' },
+  { key: 'amber', labelKey: 'settings.gen.accentAmber', cssColor: '#e58500' },
+  { key: 'violet', labelKey: 'settings.gen.accentViolet', cssColor: '#5856d6' },
+  { key: 'cyan', labelKey: 'settings.gen.accentCyan', cssColor: '#32ade6' },
+  { key: 'rose', labelKey: 'settings.gen.accentRose', cssColor: '#ff2d55' },
 ]);
 
 export const FONT_SCALE_FACTORS = Object.freeze({
@@ -429,4 +429,36 @@ export function applyAppearanceToRoot(targetEl, settings, { includeFontScale = t
     setOrClearStyleVar(targetEl, '--ui-panel-scale', '');
     removeAttrIfPresent(targetEl, 'data-font-scale');
   }
+}
+
+const SHEEN_CARD_SELECTOR = '.panel, .matrix-cell, .live-task-card, .session-header';
+
+/**
+ * Attach lightweight cursor-tracking specular sheen (`--lg-mx`, `--lg-my`) to Liquid Glass cards.
+ *
+ * @param {HTMLElement | null | undefined} rootEl
+ * @returns {() => void}
+ */
+export function attachLiquidGlassSheen(rootEl) {
+  if (!rootEl || typeof rootEl.addEventListener !== 'function') {
+    return () => {};
+  }
+  const onPointerMove = (e) => {
+    const target = e?.target;
+    if (!target || typeof target.closest !== 'function') return;
+    const card = target.closest(SHEEN_CARD_SELECTOR);
+    if (!card || typeof card.getBoundingClientRect !== 'function' || !card.style?.setProperty) {
+      return;
+    }
+    const r = card.getBoundingClientRect();
+    if (!r || !(r.width > 0) || !(r.height > 0)) return;
+    card.style.setProperty('--lg-mx', `${Math.round(e.clientX - r.left)}px`);
+    card.style.setProperty('--lg-my', `${Math.round(e.clientY - r.top)}px`);
+  };
+  rootEl.addEventListener('pointermove', onPointerMove, { passive: true });
+  return () => {
+    if (typeof rootEl.removeEventListener === 'function') {
+      rootEl.removeEventListener('pointermove', onPointerMove);
+    }
+  };
 }

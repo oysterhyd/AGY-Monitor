@@ -1093,6 +1093,10 @@ const SVG_ICON_DEFS = Object.freeze({
     { tag: 'ellipse', attrs: { cx: '8', cy: '8', rx: '2.7', ry: '6' } },
     { tag: 'path', attrs: { d: 'M2.3 6h11.4M2.3 10h11.4' } },
   ],
+  dollar: [
+    { tag: 'path', attrs: { d: 'M8 2v12' } },
+    { tag: 'path', attrs: { d: 'M11 4.8c0-1.1-1.3-1.9-3-1.9s-3 .8-3 1.9c0 1.2 1.2 1.7 3 2.1s3 .9 3 2.2c0 1.2-1.3 2-3 2s-3-.8-3-2' } },
+  ],
 });
 return { SVG_ICON_DEFS };
 })();
@@ -3456,7 +3460,7 @@ return { I18N_DICTIONARIES, normalizeI18nLanguage, detectHostSystemLocale, i18nS
 })();
 
 // --- src/core/appearance.js ---
-const { THEME_ACCENT_PRESETS, FONT_SCALE_FACTORS, PANEL_SCALE_FACTORS, normalizeClientThemeAccent, normalizeClientFontScale, normalizeClientModernUi, resolveSettingsModernUi, isModernUiActiveForElement, parseCssColorLuminance, detectHostColorScheme, applyAppearanceToRoot } = (() => {
+const { THEME_ACCENT_PRESETS, FONT_SCALE_FACTORS, PANEL_SCALE_FACTORS, normalizeClientThemeAccent, normalizeClientFontScale, normalizeClientModernUi, resolveSettingsModernUi, isModernUiActiveForElement, parseCssColorLuminance, detectHostColorScheme, applyAppearanceToRoot, attachLiquidGlassSheen } = (() => {
 /**
  * @fileoverview Theme accent palette & panel font-scale appearance engine.
  * Applies CSS custom properties cleanly to Sidebar `:root` and Shadow DOM hosts,
@@ -3465,12 +3469,12 @@ const { THEME_ACCENT_PRESETS, FONT_SCALE_FACTORS, PANEL_SCALE_FACTORS, normalize
 
 const THEME_ACCENT_PRESETS = Object.freeze([
   { key: 'host', labelKey: 'settings.gen.accentHost', cssColor: '' },
-  { key: 'blue', labelKey: 'settings.gen.accentBlue', cssColor: 'hsl(217 84% 53%)' },
+  { key: 'blue', labelKey: 'settings.gen.accentBlue', cssColor: '#007aff' },
   { key: 'emerald', labelKey: 'settings.gen.accentEmerald', cssColor: 'hsl(152 66% 39%)' },
-  { key: 'amber', labelKey: 'settings.gen.accentAmber', cssColor: 'hsl(34 88% 46%)' },
-  { key: 'violet', labelKey: 'settings.gen.accentViolet', cssColor: 'hsl(262 76% 58%)' },
-  { key: 'cyan', labelKey: 'settings.gen.accentCyan', cssColor: 'hsl(191 82% 41%)' },
-  { key: 'rose', labelKey: 'settings.gen.accentRose', cssColor: 'hsl(346 78% 54%)' },
+  { key: 'amber', labelKey: 'settings.gen.accentAmber', cssColor: '#e58500' },
+  { key: 'violet', labelKey: 'settings.gen.accentViolet', cssColor: '#5856d6' },
+  { key: 'cyan', labelKey: 'settings.gen.accentCyan', cssColor: '#32ade6' },
+  { key: 'rose', labelKey: 'settings.gen.accentRose', cssColor: '#ff2d55' },
 ]);
 
 const FONT_SCALE_FACTORS = Object.freeze({
@@ -3889,7 +3893,39 @@ function applyAppearanceToRoot(targetEl, settings, { includeFontScale = true } =
     removeAttrIfPresent(targetEl, 'data-font-scale');
   }
 }
-return { THEME_ACCENT_PRESETS, FONT_SCALE_FACTORS, PANEL_SCALE_FACTORS, normalizeClientThemeAccent, normalizeClientFontScale, normalizeClientModernUi, resolveSettingsModernUi, isModernUiActiveForElement, parseCssColorLuminance, detectHostColorScheme, applyAppearanceToRoot };
+
+const SHEEN_CARD_SELECTOR = '.panel, .matrix-cell, .live-task-card, .session-header';
+
+/**
+ * Attach lightweight cursor-tracking specular sheen (`--lg-mx`, `--lg-my`) to Liquid Glass cards.
+ *
+ * @param {HTMLElement | null | undefined} rootEl
+ * @returns {() => void}
+ */
+function attachLiquidGlassSheen(rootEl) {
+  if (!rootEl || typeof rootEl.addEventListener !== 'function') {
+    return () => {};
+  }
+  const onPointerMove = (e) => {
+    const target = e?.target;
+    if (!target || typeof target.closest !== 'function') return;
+    const card = target.closest(SHEEN_CARD_SELECTOR);
+    if (!card || typeof card.getBoundingClientRect !== 'function' || !card.style?.setProperty) {
+      return;
+    }
+    const r = card.getBoundingClientRect();
+    if (!r || !(r.width > 0) || !(r.height > 0)) return;
+    card.style.setProperty('--lg-mx', `${Math.round(e.clientX - r.left)}px`);
+    card.style.setProperty('--lg-my', `${Math.round(e.clientY - r.top)}px`);
+  };
+  rootEl.addEventListener('pointermove', onPointerMove, { passive: true });
+  return () => {
+    if (typeof rootEl.removeEventListener === 'function') {
+      rootEl.removeEventListener('pointermove', onPointerMove);
+    }
+  };
+}
+return { THEME_ACCENT_PRESETS, FONT_SCALE_FACTORS, PANEL_SCALE_FACTORS, normalizeClientThemeAccent, normalizeClientFontScale, normalizeClientModernUi, resolveSettingsModernUi, isModernUiActiveForElement, parseCssColorLuminance, detectHostColorScheme, applyAppearanceToRoot, attachLiquidGlassSheen };
 })();
 
 // --- src/core/domPatch.js ---
@@ -13369,9 +13405,27 @@ const SEGMENT_DEFS = [
 const ContextSegmentMeter = defineComponent({
   name: 'ContextSegmentMeter',
   setup({ getProps }) {
+    let slotMeta = SEGMENT_DEFS.map(() => null);
+    let currentHoveredKey = '';
+
     // 固定 10 个位置槽位节点，不通过 appendChild 移动 DOM，防止浏览器中断 CSS transition 动画
-    const slotEls = SEGMENT_DEFS.map((def) =>
-      h('div', { className: `progress-seg ${def.cls}` })
+    const slotEls = SEGMENT_DEFS.map((def, idx) =>
+      h('div', {
+        className: `progress-seg ${def.cls}`,
+        onMouseenter: () => {
+          const meta = slotMeta[idx];
+          if (!meta) return;
+          currentHoveredKey = meta.key;
+          syncHoverClasses();
+          getProps().onHoverSegment?.(meta);
+        },
+        onMouseleave: () => {
+          if (!currentHoveredKey) return;
+          currentHoveredKey = '';
+          syncHoverClasses();
+          getProps().onHoverSegment?.(null);
+        },
+      })
     );
 
     const trackEl = h(
@@ -13387,8 +13441,20 @@ const ContextSegmentMeter = defineComponent({
 
     let lastOrderSig = '';
 
+    function syncHoverClasses() {
+      const extHovered = getProps().hoveredKey || currentHoveredKey || '';
+      patchClasses(trackEl, { 'has-seg-hover': Boolean(extHovered) });
+      for (let i = 0; i < slotEls.length; i += 1) {
+        const meta = slotMeta[i];
+        patchClasses(slotEls[i], {
+          'is-seg-hovered': Boolean(extHovered && meta && meta.key === extHovered),
+        });
+      }
+    }
+
     function syncMeter() {
-      const ctx = getProps().context || {};
+      const props = getProps();
+      const ctx = props.context || {};
       const limit = Math.max(1, Number(ctx.compactionLimitTokens || ctx.limitTokens || 256000));
       const scored = SEGMENT_DEFS.map((def, defaultOrder) => {
         const val = def.getVal(ctx);
@@ -13407,7 +13473,11 @@ const ContextSegmentMeter = defineComponent({
         lastOrderSig = activeOrderSig;
       }
 
-      patchClasses(trackEl, { 'is-reordering': orderChanged });
+      patchClasses(trackEl, {
+        'is-reordering': orderChanged,
+        'is-shimmer': Boolean(props.isShimmer),
+        'is-danger': Boolean(props.isDanger),
+      });
 
       let seenActive = false;
       for (let i = 0; i < slotEls.length; i++) {
@@ -13416,6 +13486,15 @@ const ContextSegmentMeter = defineComponent({
         const isActive = item.val > 0 && item.pct > 0;
         const hasSep = isActive && seenActive;
         if (isActive) seenActive = true;
+        slotMeta[i] = isActive
+          ? {
+              key: item.def.key,
+              cls: item.def.cls,
+              label: t(item.def.labelKey),
+              valText: formatTokens(item.val),
+              pctText: formatPctNumber(item.pct, { withSymbol: true }),
+            }
+          : null;
         const cls = `progress-seg ${item.def.cls}${isActive ? ' is-active' : ''}${hasSep ? ' has-sep' : ''}`;
         patchAttr(slotEl, 'class', cls);
         patchStyleVar(slotEl, '--seg-w', isActive ? `${item.pct.toFixed(2)}%` : '0%');
@@ -13428,6 +13507,7 @@ const ContextSegmentMeter = defineComponent({
         );
       }
 
+      syncHoverClasses();
       patchAttr(trackEl, 'aria-valuenow', Math.round(ctx.compactionUsedPct ?? ctx.usedPct ?? 0));
     }
 
@@ -13435,7 +13515,7 @@ const ContextSegmentMeter = defineComponent({
 
     return {
       el: trackEl,
-      refs: { segments: slotEls },
+      refs: { segments: slotEls, setHoveredKey: (k) => { currentHoveredKey = k || ''; syncHoverClasses(); } },
       onPropsChange: syncMeter,
     };
   },
@@ -17324,8 +17404,8 @@ function resolveOverviewMetricCell(metricKey, cellCtx = {}) {
       return {
         key: 'step_cost',
         label: t('ovMetric.step_cost'),
-        icon: 'bolt',
-        iconSize: 11,
+        icon: 'dollar',
+        iconSize: 12,
         isPulsing: false,
         valueText: stepCostText,
         valueClass: costTone ? `cell-value ${costTone}` : 'cell-value',
@@ -17337,8 +17417,8 @@ function resolveOverviewMetricCell(metricKey, cellCtx = {}) {
     return {
       key: 'session_cost',
       label: t('ovMetric.session_cost'),
-      icon: 'bolt',
-      iconSize: 11,
+      icon: 'dollar',
+      iconSize: 12,
       isPulsing: false,
       valueText: totalCostText,
       valueClass: 'cell-value',
@@ -17468,6 +17548,15 @@ const SESSION_SUMMARY_SHORT_LABEL_KEYS = Object.freeze({
   session_cost: 'ovSummary.session_cost',
 });
 
+const VALUE_WITH_UNIT_RE = /^([^\s]+?)(\s*(?:tok\/s|t\/s|ms|s))$/;
+
+function splitValueUnit(valueText) {
+  const raw = String(valueText ?? '—');
+  const match = VALUE_WITH_UNIT_RE.exec(raw);
+  if (!match) return { main: raw, unit: '' };
+  return { main: match[1], unit: match[2] };
+}
+
 const MetricMatrixWidget = defineComponent({
   name: 'MetricMatrixWidget',
   setup({ props }) {
@@ -17504,14 +17593,17 @@ const MetricMatrixWidget = defineComponent({
     function createMetricCellNode() {
       const labelSpan = h('span', { text: '—' });
       const iconSvg = createSvgIcon('pulse', { size: 11 });
-      const valueEl = h('strong', { className: 'cell-value', text: '—' });
+      const valueMainSpan = h('span', { className: 'cell-num', text: '—' });
+      const valueUnitSpan = h('span', { className: 'cell-unit', text: '' });
+      valueUnitSpan.hidden = true;
+      const valueEl = h('strong', { className: 'cell-value' }, [valueMainSpan, valueUnitSpan]);
       const el = h('div', { className: 'matrix-cell' }, [
         h('div', { className: 'cell-label' }, [labelSpan, iconSvg]),
         valueEl,
       ]);
       return {
         el,
-        refs: { labelSpan, iconSvg, valueEl },
+        refs: { labelSpan, iconSvg, valueEl, valueMainSpan, valueUnitSpan },
       };
     }
 
@@ -17578,7 +17670,11 @@ const MetricMatrixWidget = defineComponent({
           refs.iconSvg.setAttribute('height', String(cell.iconSize));
           patchClasses(refs.iconSvg, { 'is-pulsing': Boolean(cell.isPulsing) });
           patchAttr(refs.valueEl, 'class', cell.valueClass);
-          patchText(refs.valueEl, cell.valueText);
+          const { main, unit } = splitValueUnit(cell.valueText);
+          patchText(refs.valueMainSpan, main);
+          patchText(refs.valueUnitSpan, unit);
+          refs.valueUnitSpan.hidden = !unit;
+          patchClasses(refs.valueUnitSpan, { 'is-spaced': unit.startsWith(' ') });
         },
       });
     }
@@ -17794,7 +17890,36 @@ const ContextWindowWidget = defineComponent({
           [createSvgIcon('chevron-down', { size: 12 })]
         )
       : null;
-    const ctxSegmentBar = ContextSegmentMeter({ context: {} });
+    const ctxHoverSwatch = h('span', { className: 'swatch seg-assistant' });
+    const ctxHoverLabel = h('span', { text: '' });
+    const ctxHoverReadout = interactiveInspector
+      ? h('span', { className: 'ctx-hover-readout text-mono', 'aria-hidden': 'true' }, [
+          ctxHoverSwatch,
+          ctxHoverLabel,
+        ])
+      : null;
+
+    function syncHoverReadout(meta) {
+      if (!ctxHoverReadout) return;
+      if (!meta) {
+        patchClasses(ctxHoverReadout, { 'is-visible': false });
+        for (const entry of ctxChannels) {
+          patchClasses(entry.itemEl, { 'is-seg-hovered': false });
+        }
+        return;
+      }
+      patchAttr(ctxHoverSwatch, 'class', `swatch ${meta.cls}`);
+      patchText(ctxHoverLabel, `${meta.label} ${meta.valText} (${meta.pctText})`);
+      patchClasses(ctxHoverReadout, { 'is-visible': true });
+      for (const entry of ctxChannels) {
+        patchClasses(entry.itemEl, { 'is-seg-hovered': entry.ch.key === meta.key });
+      }
+    }
+
+    const ctxSegmentBar = ContextSegmentMeter({
+      context: {},
+      onHoverSegment: interactiveInspector ? syncHoverReadout : null,
+    });
 
     const ctxPillGroup = h('div', { className: 'ctx-pill-group' });
     const ctxInspectorBar = h(
@@ -17809,7 +17934,16 @@ const ContextWindowWidget = defineComponent({
       const valEl = h('strong', { className: 'text-mono', text: '0' });
       const itemEl = h(
         'div',
-        { className: 'legend-item', ...(interactiveInspector ? { title: ch.title } : {}) },
+        {
+          className: 'legend-item',
+          ...(interactiveInspector
+            ? {
+                title: ch.title,
+                onMouseenter: () => ctxSegmentBar.refs.setHoveredKey?.(ch.key),
+                onMouseleave: () => ctxSegmentBar.refs.setHoveredKey?.(''),
+              }
+            : {}),
+        },
         [h('span', { className: 'legend-left' }, [swatchEl, labelEl]), valEl]
       );
       return { ch, defaultOrder: idx, swatchEl, labelEl, valEl, itemEl };
@@ -17829,6 +17963,7 @@ const ContextWindowWidget = defineComponent({
           createSvgIcon('layers', { size: 13 }),
           titleTextEl,
           ctxAgentBadge,
+          ...(ctxHoverReadout ? [ctxHoverReadout] : []),
         ]),
         h('span', { className: 'panel-meta' }, [
           ctxSummaryText,
@@ -18188,7 +18323,13 @@ const ContextWindowWidget = defineComponent({
       );
       patchText(ctxPctEl, `${usedPct}%`);
       patchText(ctxRatioEl, `(${formatTokens(totalTokens)} / ${formatTokens(limitTokens)})`);
-      ctxSegmentBar.setProps({ context: { ...ctx, limitTokens, usedPct } });
+      const isRunning = Boolean(aggregated?.isRunning || active.isRunning);
+      ctxSegmentBar.setProps({
+        context: { ...ctx, limitTokens, usedPct },
+        isShimmer: isRunning,
+        isDanger: usedPct >= 88,
+        onHoverSegment: interactiveInspector ? syncHoverReadout : null,
+      });
 
       if (interactiveInspector) {
         const localeChanged = curLocale !== lastLocale;
@@ -23167,6 +23308,7 @@ const TopSessionHeader = defineComponent({
 
       if (isSyncing) {
         patchSvgIcon(statusIcon, 'refresh');
+        patchClasses(statusIcon, { 'is-pulsing': false });
         patchText(statusText, t('header.statusSyncing'));
         patchClasses(statusTag, {
           'state-running': false,
@@ -23175,6 +23317,7 @@ const TopSessionHeader = defineComponent({
         });
       } else if (isSynced) {
         patchSvgIcon(statusIcon, 'check');
+        patchClasses(statusIcon, { 'is-pulsing': false });
         patchText(statusText, t('header.statusSynced'));
         patchClasses(statusTag, {
           'state-running': false,
@@ -23183,6 +23326,7 @@ const TopSessionHeader = defineComponent({
         });
       } else if (isError) {
         patchSvgIcon(statusIcon, 'warning');
+        patchClasses(statusIcon, { 'is-pulsing': false });
         patchText(statusText, t('header.statusRetrying'));
         patchClasses(statusTag, {
           'state-running': false,
@@ -23193,7 +23337,8 @@ const TopSessionHeader = defineComponent({
         const runningAgent = (telemetry?.activeConversation?.agents || []).find((a) => a.isRunning);
         const runSuffix =
           hasSubagents && runningAgent ? ` · ${formatAgentBadgeText(runningAgent)}` : '';
-        patchSvgIcon(statusIcon, 'bolt');
+        patchSvgIcon(statusIcon, 'dot');
+        patchClasses(statusIcon, { 'is-pulsing': true });
         patchText(statusText, t('header.statusGenerating', { suffix: runSuffix }));
         patchClasses(statusTag, {
           'state-running': true,
@@ -23202,6 +23347,7 @@ const TopSessionHeader = defineComponent({
         });
       } else if (quotaStale) {
         patchSvgIcon(statusIcon, 'warning');
+        patchClasses(statusIcon, { 'is-pulsing': false });
         patchText(
           statusText,
           quotaMeta?.hasOfficialData ? t('header.statusQuotaCached') : t('header.statusQuotaOffline')
@@ -23213,6 +23359,7 @@ const TopSessionHeader = defineComponent({
         });
       } else {
         patchSvgIcon(statusIcon, 'pulse');
+        patchClasses(statusIcon, { 'is-pulsing': false });
         patchText(statusText, t('header.statusLive'));
         patchClasses(statusTag, {
           'state-running': false,
@@ -24735,7 +24882,6 @@ const ConsumptionView = defineComponent({
         h('div', { className: 'cons-col' }, [
           totalTokensLabel,
           h('div', { className: 'cons-baseline' }, [heroTotalTokens]),
-          heroTokenSplitSub,
         ]),
         h('div', { className: 'cons-col is-bordered-col' }, [
           estCostLabel,
@@ -24769,6 +24915,7 @@ const ConsumptionView = defineComponent({
       customRangeBar,
       unifiedMatrixEl,
       overviewSegBar.el,
+      heroTokenSplitSub,
     ]);
 
     function drillDownToTimeRange(startMs, endMs) {
@@ -26224,7 +26371,10 @@ const App = defineComponent({
       }
     );
 
+    const detachSheen = attachLiquidGlassSheen(shellEl);
+
     onCleanup(() => {
+      detachSheen();
       clearToastTimer();
       unsubUi();
       unsubStepCount();

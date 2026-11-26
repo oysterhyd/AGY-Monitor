@@ -145,4 +145,8 @@ export const SVG_ICON_DEFS = Object.freeze({
     { tag: 'ellipse', attrs: { cx: '8', cy: '8', rx: '2.7', ry: '6' } },
     { tag: 'path', attrs: { d: 'M2.3 6h11.4M2.3 10h11.4' } },
   ],
+  dollar: [
+    { tag: 'path', attrs: { d: 'M8 2v12' } },
+    { tag: 'path', attrs: { d: 'M11 4.8c0-1.1-1.3-1.9-3-1.9s-3 .8-3 1.9c0 1.2 1.2 1.7 3 2.1s3 .9 3 2.2c0 1.2-1.3 2-3 2s-3-.8-3-2' } },
+  ],
 });
