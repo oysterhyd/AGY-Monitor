@@ -1,30 +1,32 @@
 <div align="center">
 
-<img src="assets/agy-monitor-icon.png" alt="AGY Monitor icon" width="128" height="128" />
+<img src="assets/agy-monitor-icon.png" alt="AGY Monitor icon" width="112" height="112" />
 
 # AGY Monitor
 
-Lightweight local telemetry and token analytics plugin for Google Antigravity — zero external dependencies, zero credential access, built for clarity.
+**Apple Liquid Glass local telemetry & token analytics plugin for Google Antigravity**
 
-[![Release](https://img.shields.io/github/v/release/infinitex233/antigravity-usage-monitor?style=flat-square&color=2A5E76&label=release)](https://github.com/infinitex233/antigravity-usage-monitor/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/infinitex233/antigravity-usage-monitor/total?style=flat-square&color=0ea5e9)](https://github.com/infinitex233/antigravity-usage-monitor/releases)
-[![Stars](https://img.shields.io/github/stars/infinitex233/antigravity-usage-monitor?style=flat-square&color=f59e0b)](https://github.com/infinitex233/antigravity-usage-monitor/stargazers)
-[![License](https://img.shields.io/github/license/infinitex233/antigravity-usage-monitor?style=flat-square&color=3b82f6)](LICENSE)
+Pure neutral frosted glass · Zero external dependencies · Zero credential access · Built for clarity
+
+[![Release](https://img.shields.io/github/v/release/oysterhyd/AGY-Monitor?style=flat-square&color=007AFF&label=release)](https://github.com/oysterhyd/AGY-Monitor/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/oysterhyd/AGY-Monitor/total?style=flat-square&color=0ea5e9)](https://github.com/oysterhyd/AGY-Monitor/releases)
+[![Stars](https://img.shields.io/github/stars/oysterhyd/AGY-Monitor?style=flat-square&color=f59e0b)](https://github.com/oysterhyd/AGY-Monitor/stargazers)
+[![License](https://img.shields.io/github/license/oysterhyd/AGY-Monitor?style=flat-square&color=3b82f6)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20npm-10b981?style=flat-square)](#local-development)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-6366f1?style=flat-square)](#client-support)
 [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-1f2937?style=flat-square&logo=linux&logoColor=white)](https://linux.do)
 
 [简体中文](README.zh-CN.md) · English
 
-[Why AGY Monitor](#why-agy-monitor) · [Screenshots](#screenshots) · [Features](#features) · [Installation](#installation) · [Local Development](#local-development) · [License](#acknowledgments--license)
+[Why AGY Monitor](#why-agy-monitor) · [Live Screenshots](#live-screenshots) · [Features](#features) · [Installation](#installation) · [Local Development](#local-development) · [License](#acknowledgments--license)
 
 <br />
 
-<img src="assets/screenshots/popover-live.png" alt="AGY Monitor Live Popover Preview" width="100%" />
+<img src="assets/banner.png" alt="AGY Monitor — Apple Liquid Glass Telemetry for Antigravity" width="100%" />
 
 <br />
 
-[Latest Release](https://github.com/infinitex233/antigravity-usage-monitor/releases/latest) · [Download `usage-monitor.zip`](https://github.com/infinitex233/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip)
+[Latest Release](https://github.com/oysterhyd/AGY-Monitor/releases/latest) · [Download `usage-monitor.zip`](https://github.com/oysterhyd/AGY-Monitor/releases/latest/download/usage-monitor.zip) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -34,47 +36,49 @@ Lightweight local telemetry and token analytics plugin for Google Antigravity �
 
 When working inside Antigravity, two questions matter most: **how fast is the current turn performing** (throughput, TTFT, live cache hit, context pressure), and **how many tokens and estimated dollars have been spent today and over recent weeks**.
 
-**AGY Monitor** (streamlined from [`yuhuan-dev/antigravity-usage-monitor`](https://github.com/yuhuan-dev/antigravity-usage-monitor) and independently maintained from `v1.0.0`) strips away everything unrelated to pure telemetry:
+**AGY Monitor** combines pure local telemetry with a restrained **Apple Liquid Glass** visual system:
 
+- **Apple Liquid Glass Craftsmanship (`v1.1.0`)**: Pure neutral high-translucency frosted glass surfaces with subtle meniscus refraction rims, cursor-tracking specular sheen, spring-eased segmented gliders, and calm monochrome KPI typography — semantic color is reserved strictly for live pulses, context channels, and threshold alerts.
 - **Focused 3-Tab Interface**: Consolidated into **Live Monitor**, **Analytics**, and **Preferences** — removing subscription quota polling, account switching, quota reservation heuristics, cross-client session migration, and host UI translation injection.
 - **Zero Account & Credential Surface**: Ships with no OAuth login flows and no PowerShell/DPAPI credential scripts. All metrics are read strictly from local Antigravity telemetry and trajectory caches.
-- **Independent Releases & Pricing Sync**: Updates and releases target `infinitex233/antigravity-usage-monitor`, while public API pricing in [`pricing-catalog.json`](pricing-catalog.json) can be synced selectively via a standalone GitHub Actions workflow.
 
 ---
 
-## Screenshots
+## Live Screenshots
+
+All four views below are real high-DPI captures of **AGY Monitor `v1.1.0`** running against live local Antigravity telemetry:
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshots/capsule-hover.png" alt="Topbar Capsule and Hover Preview" width="100%" />
+      <img src="assets/screenshots/capsule-hover.png" alt="Style A Capsule and Liquid Glass Hover Card" width="100%" />
       <br />
-      <b>Topbar Capsule &amp; Hover Card</b>
+      <b>Minimalist Capsule &amp; Hover Quick Card</b>
       <br />
-      <sub>Live Speed, TTFT, Live Cache Hit, and Context Ring in the bar — plus Step Cost on hover</sub>
+      <sub>Borderless at rest, materializing a Liquid Glass pill on hover — instant 4-card snapshot &amp; 10-channel context bar</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshots/popover-live.png" alt="Live Monitor Popover" width="100%" />
+      <img src="assets/screenshots/popover-live.png" alt="Live Monitor Liquid Glass Popover" width="100%" />
       <br />
-      <b>Live Monitor (Popover)</b>
+      <b>Live Monitor (Liquid Glass Popover)</b>
       <br />
-      <sub>Session summary cards, 10-channel context breakdown, active task status, and embedded step table</sub>
+      <sub>High-translucency floating glass shell with tabular KPI tiles, subordinate units, 10-channel context bar, and step details</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshots/popover-analytics.png" alt="Usage Analytics" width="100%" />
+      <img src="assets/screenshots/popover-analytics.png" alt="Usage Analytics Liquid Glass Popover" width="100%" />
       <br />
       <b>Usage Analytics</b>
       <br />
-      <sub>Today / 24h / 6-month heatmap windows, color-coded token legend dots, and smooth trend curve</sub>
+      <sub>4 calm monochrome KPIs, horizontal token composition legend below the 4-segment bar, and smooth Apple blue trend curve</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshots/sidebar-live.png" alt="Auxiliary Sidebar View" width="100%" />
+      <img src="assets/screenshots/sidebar-live.png" alt="Auxiliary Sidebar and Standalone View" width="100%" />
       <br />
-      <b>Auxiliary Sidebar View</b>
+      <b>Auxiliary Sidebar / Standalone View</b>
       <br />
-      <sub>Full-height sidebar layout with sortable per-step diagnostics and model breakdown</sub>
+      <sub>Full-width live telemetry layout with crisp frosted sticky table headers and per-step diagnostics</sub>
     </td>
   </tr>
 </table>
@@ -83,24 +87,23 @@ When working inside Antigravity, two questions matter most: **how fast is the cu
 
 ## Features
 
-### 1. Topbar Capsule & Quick Hover Card
-- **Non-Invasive Mounting**: Injects overlays cleanly in memory over local CDP — **never modifies** the host `app.asar` bundle.
-- **Instant Telemetry at a Glance**: Displays **Live Speed (`tok/s`) | TTFT | Live Cache Hit | Context Ring %** right in the titlebar; hover for a 4-card snapshot (**Live Speed, TTFT, Live Cache, Step Cost**) and context channel bar, click to toggle the 3-tab popover, or right-click to refresh.
+### 1. Style A Capsule & Liquid Glass Hover Preview
+- **Non-Invasive Mounting**: Injects Shadow DOM overlays cleanly in memory over local CDP — **never modifies** the host `app.asar` bundle.
+- **Uncluttered Single Capsule**: Borderless and native at rest, gliding into a frosted glass pill on hover (`Live Speed | TTFT | Live Cache Hit | Context Ring %`) with the noisy multi-session counter hidden. Hover for a 4-card snapshot (**Live Speed, TTFT, Live Cache, Step Cost**) and context bar; click to toggle the floating popover.
 
-### 2. Live Monitor: Session Summary, Context Channels & Step Table
-- **Session Overview**: Tracks overall generation speed, average TTFT, cache hit rate, and cumulative estimated cost for the active thread.
-- **10-Channel Context Window**: Visualizes how context capacity is divided across model replies, tool outputs, user turns, subagent notices, compaction summaries, system prompts, system tools, MCP tools, skills, and user rules — switchable between the main agent and any subagent/Swarm worker.
-- **Embedded Call Details**: Browse, sort, and filter per-step timing, latency waterfalls, anomaly tags, and compaction events directly inside Live Monitor, or export reports as multi-sheet `.xlsx` workbooks or Markdown.
-- **Version-First Compact Model Labels**: Cleaner short identifiers like `4-hydrogen-high` and `4-neon-high`.
+### 2. Live Monitor: Tabular KPI Tiles, 10-Channel Context & Step Table
+- **4 Independent Glass KPI Tiles**: Displays generation speed (`tok/s`), first-token latency (`s`), cache hit rate (`%`), and cumulative session cost (`$`) with tabular numerals, subordinate baseline units, and minimalist vector icons.
+- **macOS Storage-Style 10-Channel Context Bar**: Visualizes how context capacity is divided across model replies, tool outputs, user turns, subagent notices, compaction summaries, system prompts, system tools, MCP tools, skills, and user rules — with segment hover dimming, inline readout pill, subtle liquid shimmer sweep, and main/subagent switching.
+- **Embedded Call Details**: Browse, sort, and filter per-step timing, latency waterfalls, anomaly tags, and compaction events beneath a frosted sticky table header, or export reports as multi-sheet `.xlsx` workbooks or Markdown.
 
 ### 3. Analytics: Trends, Full-Fit 6-Month Heatmap & Leaderboards
 - **Preset & Custom Windows**: Inspect **Cycle**, **Today**, **24h**, **7d**, **14d**, **30d**, **All**, or custom date spans.
-- **Token Composition & Breakdown Bar**: Input, cache read, and output totals paired with color-coded legend dots and a proportional segment bar.
-- **Full-Fit 6-Month Calendar Heatmap**: Selecting **All** renders a 26-week daily activity heatmap scaled cleanly to the panel width with zero edge clipping or horizontal scrolling; shorter windows display smooth cubic Bezier trend curves.
+- **Horizontal Token Breakdown & 4-Segment Bar**: Input, cache read, and output totals sit horizontally below the proportional segment bar alongside 4 calm monochrome summary KPIs.
+- **Full-Fit 6-Month Calendar Heatmap & Trend Curve**: Selecting **All** renders a 26-week daily activity heatmap scaled cleanly to the panel width with zero edge clipping; shorter windows display smooth cubic Bezier trend curves with peak callouts.
 - **Multi-Dimensional Rankings**: Compare usage, estimated USD cost, cache hit %, speed, and TTFT across models, project workspaces, and sessions, with `.xlsx` and Markdown export support.
 
 ### 4. Streamlined Single-Page Preferences
-- Configure language (`Auto` / `简体中文` / `English`), accent theme, font scale (`sm / md / lg / xl`), model name formatting, mount mode (`Dual` / `Composer` / `Sidebar`), pricing catalog sync, update checks, and local cache rebuild on a single clean page.
+- Configure language (`Auto` / `简体中文` / `English`), accent theme, font scale (`sm / md / lg / xl`), model name formatting (`4-neon-high`, `4-hydrogen-high`), mount mode (`Dual` / `Composer` / `Sidebar`), pricing catalog sync, update checks, and local cache rebuild on a single clean page.
 
 ---
 
@@ -122,7 +125,7 @@ When working inside Antigravity, two questions matter most: **how fast is the cu
 
 ### Option 1: Download Release Archive (Recommended)
 
-Download [`usage-monitor.zip`](https://github.com/infinitex233/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip) from [Releases](https://github.com/infinitex233/antigravity-usage-monitor/releases/latest) and extract it into `~/.gemini/config/plugins/` so the resulting directory is `~/.gemini/config/plugins/usage-monitor`.
+Download [`usage-monitor.zip`](https://github.com/oysterhyd/AGY-Monitor/releases/latest/download/usage-monitor.zip) from [Releases](https://github.com/oysterhyd/AGY-Monitor/releases/latest) and extract it into `~/.gemini/config/plugins/` so the resulting directory is `~/.gemini/config/plugins/usage-monitor`.
 
 <details>
 <summary>Windows PowerShell one-liner</summary>
@@ -130,7 +133,7 @@ Download [`usage-monitor.zip`](https://github.com/infinitex233/antigravity-usage
 ```powershell
 $pluginsDir = "$env:USERPROFILE\.gemini\config\plugins"
 New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
-Invoke-WebRequest -Uri "https://github.com/infinitex233/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip" -OutFile "$env:TEMP\usage-monitor.zip"
+Invoke-WebRequest -Uri "https://github.com/oysterhyd/AGY-Monitor/releases/latest/download/usage-monitor.zip" -OutFile "$env:TEMP\usage-monitor.zip"
 Expand-Archive -Path "$env:TEMP\usage-monitor.zip" -DestinationPath $pluginsDir -Force
 ```
 
@@ -140,12 +143,12 @@ Expand-Archive -Path "$env:TEMP\usage-monitor.zip" -DestinationPath $pluginsDir 
 
 ```powershell
 # Windows (PowerShell)
-git clone --filter=blob:none --single-branch https://github.com/infinitex233/antigravity-usage-monitor.git "$env:USERPROFILE\.gemini\config\plugins\usage-monitor"
+git clone --filter=blob:none --single-branch https://github.com/oysterhyd/AGY-Monitor.git "$env:USERPROFILE\.gemini\config\plugins\usage-monitor"
 ```
 
 ```bash
 # macOS / Linux
-git clone --filter=blob:none --single-branch https://github.com/infinitex233/antigravity-usage-monitor.git ~/.gemini/config/plugins/usage-monitor
+git clone --filter=blob:none --single-branch https://github.com/oysterhyd/AGY-Monitor.git ~/.gemini/config/plugins/usage-monitor
 ```
 
 ### Enable & Standalone Web Mode
@@ -172,7 +175,7 @@ cd sidecars/panel
 # Rebuild app.js and styles.css after editing src/
 npm run build
 
-# Run full unit & integration test suite
+# Run full unit & integration test suite (241 tests)
 npm test
 
 # Package clean runtime archive (dist/usage-monitor.zip)
@@ -183,6 +186,7 @@ npm run pack:release
 
 ## Acknowledgments & License
 
-- **Upstream Attribution**: Forked and streamlined from [yuhuan-dev/antigravity-usage-monitor](https://github.com/yuhuan-dev/antigravity-usage-monitor). Huge thanks to the upstream author for the foundational telemetry collector, protobuf/SQLite readers, and overlay bridge architecture.
+- **Upstream Attribution**: Built upon [infinitex233/antigravity-usage-monitor](https://github.com/infinitex233/antigravity-usage-monitor) and [yuhuan-dev/antigravity-usage-monitor](https://github.com/yuhuan-dev/antigravity-usage-monitor). Huge thanks to the upstream authors for the foundational telemetry collector, protobuf/SQLite readers, and overlay bridge architecture.
+- **Visual Inspiration**: Apple Liquid Glass visual language inspired by [`oysterhyd/antigravity-monitor`](https://github.com/oysterhyd/antigravity-monitor).
 - **Community**: Thanks to the [LINUX DO](https://linux.do) community for providing an open and welcoming space for technical discussion and feedback.
 - **License**: Distributed under the [GNU General Public License v3.0](LICENSE).
