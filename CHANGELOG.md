@@ -2,6 +2,14 @@
 
 All notable changes to **AGY Monitor** are documented in this file.
 
+## [1.1.0] - 2026-11
+
+### Highlights
+- **Apple Liquid Glass Redesign**: Introduced pure neutral high-translucency frosted glass material tokens and styling with meniscus refraction rims, cursor-tracking specular sheen, and spring-eased transitions across the side panel, floating popover, and hover cards.
+- **Refined KPI & Context Visuals**: Separated subordinate units (`tok/s`, `s`) from primary tabular numerals on the 4 live KPI tiles, added a minimalist `$` icon for cost, and upgraded the context window bar with segment hover dimming, inline readout pill, and liquid shimmer sweep.
+- **Cleaner Titlebar / Composer Capsule**: Adopted borderless-at-rest glass-on-hover capsule styling (Style A) and permanently hid the multi-session counter pill (`0 运行中`).
+- **Layout & Layering Fixes**: Aligned the usage analytics token breakdown horizontally below the 4-segment bar, fixed dropdown/calendar/tooltip stacking contexts, prevented range header overlap, and added frosted sticky headers to the steps table.
+
 ## [1.0.0] - 2026-11
 
 ### Highlights

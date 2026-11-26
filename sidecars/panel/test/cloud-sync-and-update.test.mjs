@@ -451,7 +451,7 @@ test('performPluginUpdate pulls fast-forward when git worktree is clean, on main
 test('repository decoupling: ignores foreign upstream catalog latestPluginVersion/TTL and syncs from infinitex233', async () => {
   let fetchedNewRepoUrl = '';
   const cacheH = backendHarness({
-    pluginManifest: { name: 'usage-monitor', version: '1.0.0' },
+    pluginManifest: { name: 'usage-monitor', version: '1.1.0' },
     remoteCatalog: {
       schemaVersion: 1,
       catalogVersion: '2026.11.25.1',
@@ -474,7 +474,7 @@ test('repository decoupling: ignores foreign upstream catalog latestPluginVersio
           schemaVersion: 1,
           catalogVersion: '2026.11.26.1',
           updatedAt: '2026-11-26T10:00:00+09:00',
-          latestPluginVersion: '1.0.1',
+          latestPluginVersion: '1.1.1',
           pricing: {
             'gemini-4-carbon-high': { input: 2.0, cache: 0.1, output: 10.0, short: 'carbon-4-high', family: 'Gemini' },
           },
@@ -484,8 +484,8 @@ test('repository decoupling: ignores foreign upstream catalog latestPluginVersio
   });
 
   const initialStatus = cacheH.getCloudStatus();
-  assert.equal(initialStatus.currentPluginVersion, '1.0.0');
-  assert.equal(initialStatus.latestPluginVersion, '1.0.0');
+  assert.equal(initialStatus.currentPluginVersion, '1.1.0');
+  assert.equal(initialStatus.latestPluginVersion, '1.1.0');
   assert.equal(initialStatus.updateAvailable, false);
   assert.equal(initialStatus.lastSyncedAtMs, 0);
   assert.equal(initialStatus.releaseUrl, 'https://github.com/infinitex233/antigravity-usage-monitor/releases/latest');
@@ -496,7 +496,7 @@ test('repository decoupling: ignores foreign upstream catalog latestPluginVersio
     fetchedNewRepoUrl.startsWith('https://raw.githubusercontent.com/infinitex233/antigravity-usage-monitor/main/pricing-catalog.json')
   );
   assert.equal(synced.catalogVersion, '2026.11.26.1');
-  assert.equal(synced.latestPluginVersion, '1.0.1');
+  assert.equal(synced.latestPluginVersion, '1.1.1');
 
   assert.equal(
     cacheH.resolveMigratedGitRemoteUrl('https://github.com/infinitex233/antigravity-usage-monitor.git'),
@@ -511,7 +511,7 @@ test('repository decoupling: ignores foreign upstream catalog latestPluginVersio
   const updateH = backendHarness({
     hasGitDir: true,
     pluginRootPath: '/Users/test/.gemini/config/plugins/usage-monitor',
-    pluginManifest: { name: 'usage-monitor', version: '1.0.0' },
+    pluginManifest: { name: 'usage-monitor', version: '1.1.0' },
     execFileImpl: (_cmd, args, opts, cb) => {
       const fn = typeof opts === 'function' ? opts : cb;
       gitCalls.push(args);
@@ -524,11 +524,11 @@ test('repository decoupling: ignores foreign upstream catalog latestPluginVersio
         return;
       }
       if (args.includes('show')) {
-        fn(null, JSON.stringify({ name: 'usage-monitor', version: '1.0.1' }), '');
+        fn(null, JSON.stringify({ name: 'usage-monitor', version: '1.1.1' }), '');
         return;
       }
       if (args.includes('pull')) {
-        updateH.state.pluginManifest = { name: 'usage-monitor', version: '1.0.1' };
+        updateH.state.pluginManifest = { name: 'usage-monitor', version: '1.1.1' };
       }
       fn(null, '', '');
     },
@@ -536,7 +536,7 @@ test('repository decoupling: ignores foreign upstream catalog latestPluginVersio
 
   const updRes = await updateH.performPluginUpdate({ isAuto: false });
   assert.equal(updRes.ok, true);
-  assert.equal(updRes.currentVersion, '1.0.1');
+  assert.equal(updRes.currentVersion, '1.1.1');
   assert.equal(gitCalls.some((args) => args.includes('set-url')), false);
 });
 

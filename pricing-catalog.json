@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "catalogVersion": "2026.11.25.1",
   "updatedAt": "2026-11-25T14:23:00+09:00",
-  "latestPluginVersion": "1.0.0",
+  "latestPluginVersion": "1.1.0",
   "releaseUrl": "https://github.com/infinitex233/antigravity-usage-monitor/releases/latest",
   "downloadUrl": "https://github.com/infinitex233/antigravity-usage-monitor/releases/latest/download/usage-monitor.zip",
   "archiveFallbackUrl": "https://codeload.github.com/infinitex233/antigravity-usage-monitor/zip/refs/heads/main",
