@@ -49,6 +49,23 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
   gap: 8px;
 }
 
+/* Keep cards pixel-symmetric (12px left / 12px right, aligned with .top-deck) while parking the floating 4px scrollbar cleanly in the outer right gutter */
+[data-modern-ui="true"] .viewport-stage {
+  margin-right: -8px;
+}
+
+[data-modern-ui="true"] .view-pane.custom-scroll-host {
+  padding-right: 0;
+}
+
+[data-modern-ui="true"] .view-pane.custom-scroll-host > .custom-scroll-content {
+  padding-right: 8px;
+}
+
+[data-modern-ui="true"] .view-pane.custom-scroll-host > .scrollbar-rail {
+  right: 2px;
+}
+
 /* --- 2. Liquid Glass Cards, Specular Meniscus Rim & Silky Spring Sheen --- */
 [data-modern-ui="true"] .panel,
 [data-modern-ui="true"] .session-header,
@@ -724,6 +741,79 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
   background: transparent;
 }
 
+[data-modern-ui="true"] .steps-header-scrub-pill {
+  background: var(--lg-seg-bg);
+  color: var(--lg-ink-2);
+}
+
+[data-modern-ui="true"] .steps-scrub-step {
+  color: var(--lg-ink-1);
+}
+
+[data-modern-ui="true"] .steps-view-mode-switch {
+  background: var(--lg-seg-bg);
+  border: 0.5px solid var(--lg-divider);
+}
+
+[data-modern-ui="true"] .steps-view-mode-thumb {
+  background: var(--lg-seg-pill);
+  box-shadow: var(--lg-shadow-pill);
+  transition: transform 280ms var(--lg-spring);
+}
+
+[data-modern-ui="true"] .steps-view-mode-btn {
+  color: var(--lg-ink-2);
+  outline: none;
+}
+
+[data-modern-ui="true"] .steps-view-mode-btn:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--lg-accent);
+}
+
+[data-modern-ui="true"] .steps-view-mode-btn:hover:not(.is-active),
+[data-modern-ui="true"] .steps-view-mode-btn.is-active {
+  color: var(--lg-ink-1);
+}
+
+[data-modern-ui="true"] .step-quad-cell {
+  background: var(--lg-subcard-bg);
+  border: 0.5px solid var(--lg-divider);
+}
+
+[data-modern-ui="true"] .step-quad-cell:hover {
+  background: var(--lg-subcard-hover);
+  border-color: var(--lg-rim-edge);
+}
+
+[data-modern-ui="true"] .step-quad-label,
+[data-modern-ui="true"] .step-quad-unit {
+  color: var(--lg-ink-2);
+}
+
+[data-modern-ui="true"] .step-quad-num {
+  color: var(--lg-ink-1);
+}
+
+[data-modern-ui="true"] .step-trend-dot.is-tps {
+  background: var(--lg-accent);
+}
+
+[data-modern-ui="true"] .step-trend-dot.is-ttft {
+  background: var(--lg-amber);
+}
+
+[data-modern-ui="true"] .step-trend-dot.is-cache {
+  background: var(--lg-green);
+}
+
+[data-modern-ui="true"] .step-trend-dot.is-cost {
+  background: var(--lg-purple);
+}
+
+[data-modern-ui="true"] .step-trend-empty {
+  color: var(--lg-ink-3);
+}
+
 /* Sticky header MUST have an opaque frosted fill so scrolled rows never bleed through behind th text */
 [data-modern-ui="true"] .data-table th {
   background: var(--lg-sticky-th-bg);
@@ -924,13 +1014,16 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
 [data-modern-ui="true"] .app-toast,
 [data-modern-ui="true"] .dt-popover,
 [data-modern-ui="true"] .trend-tooltip,
+[data-modern-ui="true"] .sstep-tooltip,
 [data-modern-ui="true"] .step-anomaly-tip,
 [data-modern-ui="true"] .turn-prompt-tip,
-[data-modern-ui="true"] .cons-breakdown-popover {
+[data-modern-ui="true"] .cons-breakdown-popover,
+[data-modern-ui="true"] .quota-rate-popover,
+:host([data-modern-ui="true"]) .quota-rate-popover {
   border-radius: 16px;
   background: var(--lg-popover-bg);
-  backdrop-filter: blur(32px) saturate(200%);
-  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
   border: 1px solid var(--lg-rim-edge);
   box-shadow: var(--lg-shadow-popover);
   z-index: 80;
@@ -946,7 +1039,7 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
   color: var(--lg-ink-1);
 }
 
-/* --- 11. Floating Popover & Hover Preview Shell (High-Translucency Silky Liquid Glass) --- */
+/* --- 11. Floating Popover & Hover Preview Shell (Crystal-Clear High-Translucency Liquid Glass) --- */
 @keyframes anim-lg-spring-pop {
   from {
     opacity: 0;
@@ -976,10 +1069,10 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
   border-radius: 24px;
   background-color: var(--lg-wash-overlay);
   background-image: var(--lg-overlay-sheen);
-  backdrop-filter: blur(20px) saturate(210%) brightness(1.06);
-  -webkit-backdrop-filter: blur(20px) saturate(210%) brightness(1.06);
+  backdrop-filter: blur(9px) saturate(185%);
+  -webkit-backdrop-filter: blur(9px) saturate(185%);
   border: 1px solid var(--lg-rim-edge);
-  box-shadow: var(--lg-shadow-overlay);
+  box-shadow: var(--lg-shadow-overlay), 0 0 0 0.5px var(--lg-rim-outer);
   animation: anim-lg-spring-pop 280ms var(--lg-spring-bounce);
 }
 
@@ -987,8 +1080,8 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
 [data-modern-ui="true"][data-color-scheme="dark"].wm-hover-tip,
 :host([data-modern-ui="true"][data-color-scheme="dark"]) .wm-popover-panel,
 :host([data-modern-ui="true"][data-color-scheme="dark"]) .wm-hover-tip {
-  backdrop-filter: blur(22px) saturate(195%) brightness(0.95);
-  -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(0.95);
+  backdrop-filter: blur(11px) saturate(180%);
+  -webkit-backdrop-filter: blur(11px) saturate(180%);
 }
 
 [data-modern-ui="true"].wm-popover-panel.is-above,
@@ -1000,7 +1093,7 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
 
 [data-modern-ui="true"].wm-popover-panel .app-shell,
 :host([data-modern-ui="true"]) .wm-popover-panel .app-shell {
-  background: transparent;
+  background: transparent !important;
 }
 
 [data-modern-ui="true"].wm-multi-panel,
@@ -1008,8 +1101,8 @@ html[data-standalone="true"][data-modern-ui="true"] #app-root,
   border-radius: 22px;
   background-color: var(--lg-popover-bg);
   background-image: var(--lg-overlay-sheen);
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  backdrop-filter: blur(12px) saturate(185%);
+  -webkit-backdrop-filter: blur(12px) saturate(185%);
   border: 1px solid var(--lg-rim-edge);
   box-shadow: var(--lg-shadow-popover);
   animation: anim-lg-spring-pop 260ms var(--lg-spring-bounce);

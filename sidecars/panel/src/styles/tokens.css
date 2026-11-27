@@ -118,6 +118,7 @@
   --lg-accent-soft: color-mix(in srgb, var(--lg-accent) 12%, transparent);
   --lg-accent-ring: color-mix(in srgb, var(--lg-accent) 30%, transparent);
   --lg-indigo: #5856d6;
+  --lg-purple: #af52de;
   --lg-teal: #32ade6;
   --lg-green: #34c759;
   --lg-amber: #e58500;
@@ -126,13 +127,13 @@
   --lg-danger-soft: rgba(255, 59, 48, 0.12);
 
   --lg-wash-bg: linear-gradient(160deg, #f5f6f8 0%, #ebedf1 55%, #f1f2f5 100%);
-  --lg-wash-overlay: rgba(255, 255, 255, 0.24);
+  --lg-wash-overlay: rgba(255, 255, 255, 0.12);
   --lg-overlay-sheen: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(255, 255, 255, 0.05) 36%,
-    rgba(255, 255, 255, 0) 64%,
-    rgba(255, 255, 255, 0.16) 100%
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0) 72%,
+    rgba(255, 255, 255, 0.08) 100%
   );
   --lg-card-bg: linear-gradient(
     160deg,
@@ -147,30 +148,30 @@
     rgba(255, 255, 255, 0.58) 100%
   );
   --lg-overlay-card-bg: linear-gradient(
-    158deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(255, 255, 255, 0.17) 52%,
-    rgba(255, 255, 255, 0.28) 100%
+    160deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(255, 255, 255, 0.16) 100%
   );
   --lg-overlay-card-hover: linear-gradient(
-    158deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.32) 52%,
-    rgba(255, 255, 255, 0.44) 100%
+    160deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.18) 52%,
+    rgba(255, 255, 255, 0.28) 100%
   );
-  --lg-capsule-hover: rgba(255, 255, 255, 0.48);
+  --lg-capsule-hover: rgba(255, 255, 255, 0.36);
   --lg-card-active: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(255, 255, 255, 0.64) 100%
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.54) 100%
   );
-  --lg-popover-bg: rgba(255, 255, 255, 0.78);
-  --lg-sticky-th-bg: rgba(248, 249, 251, 0.88);
-  --lg-rim-top: rgba(255, 255, 255, 0.95);
-  --lg-rim-side: rgba(255, 255, 255, 0.52);
-  --lg-rim-bottom: rgba(255, 255, 255, 0.36);
-  --lg-rim-edge: rgba(255, 255, 255, 0.72);
-  --lg-rim-outer: rgba(17, 17, 19, 0.065);
+  --lg-popover-bg: rgba(255, 255, 255, 0.96);
+  --lg-sticky-th-bg: rgba(250, 251, 253, 0.94);
+  --lg-rim-top: rgba(255, 255, 255, 0.96);
+  --lg-rim-side: rgba(255, 255, 255, 0.56);
+  --lg-rim-bottom: rgba(255, 255, 255, 0.38);
+  --lg-rim-edge: rgba(255, 255, 255, 0.78);
+  --lg-rim-outer: rgba(17, 17, 19, 0.075);
   --lg-divider: rgba(17, 17, 19, 0.07);
   --lg-track: rgba(17, 17, 19, 0.075);
   --lg-bar-sep: rgba(255, 255, 255, 0.86);
@@ -183,6 +184,10 @@
   --lg-sheen: rgba(255, 255, 255, 0.72);
   --lg-row-hover: rgba(17, 17, 19, 0.042);
   --lg-row-stripe: rgba(17, 17, 19, 0.018);
+  --lg-dot-idle: rgba(17, 17, 19, 0.075);
+  --lg-dot-hover-col: rgba(0, 122, 255, 0.085);
+  --lg-subcard-bg: rgba(255, 255, 255, 0.34);
+  --lg-subcard-hover: rgba(255, 255, 255, 0.52);
   --lg-shadow-card:
     inset 0 1px 0 var(--lg-rim-top),
     inset 1px 0 0 var(--lg-rim-side),
@@ -259,6 +264,7 @@
   --lg-accent-soft: color-mix(in srgb, var(--lg-accent) 22%, transparent);
   --lg-accent-ring: color-mix(in srgb, var(--lg-accent) 44%, transparent);
   --lg-indigo: #5e5ce6;
+  --lg-purple: #bf5af2;
   --lg-teal: #40c8e0;
   --lg-green: #30d158;
   --lg-amber: #ff9f0a;
@@ -267,13 +273,13 @@
   --lg-danger-soft: rgba(255, 69, 58, 0.20);
 
   --lg-wash-bg: linear-gradient(160deg, #17181c 0%, #121316 55%, #16171b 100%);
-  --lg-wash-overlay: rgba(22, 24, 29, 0.32);
+  --lg-wash-overlay: rgba(18, 20, 25, 0.18);
   --lg-overlay-sheen: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.02) 38%,
-    rgba(255, 255, 255, 0) 64%,
-    rgba(255, 255, 255, 0.06) 100%
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0) 72%,
+    rgba(255, 255, 255, 0.04) 100%
   );
   --lg-card-bg: linear-gradient(
     160deg,
@@ -288,25 +294,25 @@
     rgba(255, 255, 255, 0.115) 100%
   );
   --lg-overlay-card-bg: linear-gradient(
-    158deg,
-    rgba(255, 255, 255, 0.095) 0%,
-    rgba(255, 255, 255, 0.032) 52%,
-    rgba(255, 255, 255, 0.058) 100%
+    160deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.018) 52%,
+    rgba(255, 255, 255, 0.036) 100%
   );
   --lg-overlay-card-hover: linear-gradient(
-    158deg,
-    rgba(255, 255, 255, 0.155) 0%,
-    rgba(255, 255, 255, 0.072) 52%,
-    rgba(255, 255, 255, 0.105) 100%
+    160deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.045) 52%,
+    rgba(255, 255, 255, 0.07) 100%
   );
-  --lg-capsule-hover: rgba(255, 255, 255, 0.13);
+  --lg-capsule-hover: rgba(255, 255, 255, 0.11);
   --lg-card-active: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.12) 100%
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.09) 100%
   );
-  --lg-popover-bg: rgba(26, 28, 34, 0.78);
-  --lg-sticky-th-bg: rgba(26, 28, 34, 0.88);
+  --lg-popover-bg: rgba(28, 30, 36, 0.95);
+  --lg-sticky-th-bg: rgba(26, 28, 34, 0.94);
   --lg-rim-top: rgba(255, 255, 255, 0.26);
   --lg-rim-side: rgba(255, 255, 255, 0.12);
   --lg-rim-bottom: rgba(255, 255, 255, 0.06);
@@ -324,6 +330,10 @@
   --lg-sheen: rgba(255, 255, 255, 0.18);
   --lg-row-hover: rgba(255, 255, 255, 0.065);
   --lg-row-stripe: rgba(255, 255, 255, 0.025);
+  --lg-dot-idle: rgba(255, 255, 255, 0.088);
+  --lg-dot-hover-col: rgba(10, 132, 255, 0.16);
+  --lg-subcard-bg: rgba(255, 255, 255, 0.045);
+  --lg-subcard-hover: rgba(255, 255, 255, 0.08);
   --lg-shadow-card:
     inset 0 1px 0 var(--lg-rim-top),
     inset 1px 0 0 var(--lg-rim-side),
